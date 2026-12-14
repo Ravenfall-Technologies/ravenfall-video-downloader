@@ -78,7 +78,10 @@ async function fetchTextWithTimeout(url: string, timeoutMs = 15000): Promise<str
 }
 
 async function expandZipSafe(zipPath: string, destDir: string): Promise<void> {
-  fs.mkdirSync(destDir, { recursive: true });
+  fs.rmSync(destDir, { recursive: true, force: true });
+  fs.mkdirSync(path.dirname(destDir), { recursive: true });
+  const escapedZip = zipPath.replace(/'/g, "''");
+  const escapedDest = destDir.replace(/'/g, "''");
   const runOnce = () =>
     new Promise<void>((resolve, reject) => {
       execFile(
@@ -87,7 +90,7 @@ async function expandZipSafe(zipPath: string, destDir: string): Promise<void> {
           '-NoProfile',
           '-NonInteractive',
           '-Command',
-          `Expand-Archive -LiteralPath '${zipPath.replace(/'/g, "''")}' -DestinationPath '${destDir.replace(/'/g, "''")}' -Force`,
+          `Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory('${escapedZip}', '${escapedDest}')`,
         ],
         { windowsHide: true, timeout: 60000 },
         (error, _stdout, stderr) => {
@@ -103,6 +106,7 @@ async function expandZipSafe(zipPath: string, destDir: string): Promise<void> {
   try {
     await runOnce();
   } catch {
+    fs.rmSync(destDir, { recursive: true, force: true });
     await runOnce();
   }
 }
