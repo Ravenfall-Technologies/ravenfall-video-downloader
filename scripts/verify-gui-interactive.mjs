@@ -460,6 +460,22 @@ async function main() {
       console.error(`Electron exitCode=${state.exitCode}, signal=${state.signal}`);
       if (state.stderr) console.error('Electron stderr:', state.stderr.slice(-1000));
     }
+    try {
+      const findLogs = (dir) => {
+        if (!fs.existsSync(dir)) return [];
+        const out = [];
+        for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+          const full = path.join(dir, e.name);
+          if (e.isDirectory()) out.push(...findLogs(full));
+          else if (e.name.endsWith('.log')) out.push(full);
+        }
+        return out;
+      };
+      for (const lf of findLogs(testAppData)) {
+        const lines = fs.readFileSync(lf, 'utf8').split(/\r?\n/).slice(-60);
+        console.error(`--- App log (${path.basename(lf)}) ---\n${lines.join('\n')}`);
+      }
+    } catch {}
     throw err;
   } finally {
     try {
