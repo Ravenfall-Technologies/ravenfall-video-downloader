@@ -1,0 +1,16 @@
+RAVENFALL VIDEO DOWNLOADER - THIRD-PARTY SOFTWARE NOTICES
+=========================================================
+
+1. yt-dlp
+   License: The Unlicense (Public Domain)
+   Source: https://github.com/yt-dlp/yt-dlp
+
+2. FFmpeg & FFprobe (win64-gpl build)
+   License: GNU General Public License v3.0 (GPLv3)
+   Source & Build Scripts: https://github.com/BtbN/FFmpeg-Builds
+   Upstream FFmpeg Source: https://ffmpeg.org/download.html
+   See FFMPEG-LICENSE.txt in this directory for the full GPL license text.
+
+3. Deno
+   License: MIT License
+   Source: https://github.com/denoland/deno

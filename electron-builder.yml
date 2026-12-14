@@ -1,0 +1,53 @@
+appId: com.ravenfall.videodownloader
+productName: Ravenfall Video Downloader
+copyright: Copyright © 2026 Ravenfall Technologies
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+
+afterPack: scripts/embed-icon.cjs
+
+extraResources:
+  - from: resources/binaries
+    to: binaries
+  - from: resources/licenses
+    to: licenses
+  - from: build/icon.ico
+    to: icon.ico
+  - from: build/icon-32.png
+    to: icon-32.png
+  - from: build/icon.png
+    to: icon.png
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  signAndEditExecutable: false
+
+nsis:
+  artifactName: Ravenfall-Video-Downloader-Setup.exe
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createStartMenuShortcut: true
+  createDesktopShortcut: true
+  shortcutName: Ravenfall Video Downloader
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  deleteAppDataOnUninstall: false
+
+publish:
+  provider: github
+  owner: Ravenfall-Technologies
+  repo: ravenfall-video-downloader
+  releaseType: release

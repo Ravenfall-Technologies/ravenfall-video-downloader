@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="rf-bg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1b2432" />
+      <stop offset="100%" stop-color="#10161f" />
+    </linearGradient>
+    <linearGradient id="rf-teal" x1="128" y1="54" x2="128" y2="202" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2dd4bf" />
+      <stop offset="100%" stop-color="#14b8a6" />
+    </linearGradient>
+  </defs>
+  <rect
+    x="10"
+    y="10"
+    width="236"
+    height="236"
+    rx="56"
+    fill="url(#rf-bg)"
+    stroke="#14b8a6"
+    stroke-opacity="0.45"
+    stroke-width="8"
+  />
+  <path
+    d="M128 62V156M128 156L84 112M128 156L172 112M72 194H184"
+    stroke="url(#rf-teal)"
+    stroke-width="20"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
