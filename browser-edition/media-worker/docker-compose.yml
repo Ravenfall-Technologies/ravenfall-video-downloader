@@ -1,0 +1,25 @@
+services:
+  media-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ravenfall-media-worker
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2048M
+          pids: 256
+    tmpfs:
+      - /tmp/jobs:rw,noexec,nosuid,size=8G,uid=1000,gid=1000
+      - /tmp/deno-cache:rw,noexec,nosuid,size=256M,uid=1000,gid=1000

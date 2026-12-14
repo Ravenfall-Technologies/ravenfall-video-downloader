@@ -8,6 +8,9 @@ import type {
   MediaInfo,
   PlaylistEntry,
 } from '../../shared/types';
+import { validateHttpUrl } from '../../shared/urlValidation';
+export { validateHttpUrl };
+
 import { dependencyManager } from './dependencyManager';
 import { settingsService } from './settingsService';
 import { logger } from './logger';
@@ -59,22 +62,7 @@ interface RawYtDlpInfo {
   filesize_approx?: number | null;
 }
 
-export function validateHttpUrl(rawUrl: string): URL {
-  const trimmed = rawUrl.trim();
-  if (!trimmed) {
-    throw new Error('Please enter a media URL.');
-  }
-  let parsed: URL;
-  try {
-    parsed = new URL(trimmed);
-  } catch {
-    throw new Error('Invalid URL format. Please paste a complete http:// or https:// URL.');
-  }
-  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-    throw new Error('Only http:// and https:// URLs are supported.');
-  }
-  return parsed;
-}
+// validateHttpUrl imported and re-exported from ../../shared/urlValidation
 
 export function translateYtDlpError(rawStderr: string): { userMessage: string; detail: string } {
   const detail = rawStderr.trim() || 'Unknown yt-dlp error';

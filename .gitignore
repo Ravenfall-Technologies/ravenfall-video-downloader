@@ -1,5 +1,8 @@
 # Dependencies
 node_modules/
+browser-edition/*/node_modules/
+browser-edition/*/dist/
+.dev.vars
 
 # Build outputs & packaged releases
 dist/

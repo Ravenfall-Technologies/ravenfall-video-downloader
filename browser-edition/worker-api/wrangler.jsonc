@@ -1,0 +1,44 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ravenfall-vd-api-staging",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-12",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ravenfall-vd-web-staging",
+      "database_id": "e45e9fc4-d122-4c90-92bb-9a36ae58f218"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA_BUCKET",
+      "bucket_name": "ravenfall-vd-media-staging"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "JOB_HUB",
+        "class_name": "JobCoordinatorDO"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["JobCoordinatorDO"]
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "staging",
+    "MAX_GUEST_CONCURRENT_JOBS": "2",
+    "MAX_GUEST_FILE_BYTES": "2147483648",
+    "DOWNLOAD_TOKEN_TTL_SEC": "900",
+    "ALLOWED_ORIGIN": "https://downloader.ravenfall.uk"
+  }
+}
