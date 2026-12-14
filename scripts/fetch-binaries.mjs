@@ -66,14 +66,17 @@ async function fetchText(url) {
 }
 
 function expandZip(zipPath, outDir) {
-  ensureDir(outDir);
+  fs.rmSync(outDir, { recursive: true, force: true });
+  ensureDir(path.dirname(outDir));
+  const escapedZip = zipPath.replace(/'/g, "''");
+  const escapedOut = outDir.replace(/'/g, "''");
   execFileSync(
     'powershell.exe',
     [
       '-NoProfile',
       '-NonInteractive',
       '-Command',
-      `Expand-Archive -LiteralPath '${zipPath.replace(/'/g, "''")}' -DestinationPath '${outDir.replace(/'/g, "''")}' -Force`,
+      `Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory('${escapedZip}', '${escapedOut}')`,
     ],
     { stdio: 'inherit' },
   );
@@ -143,7 +146,8 @@ async function main() {
       const foundLicense = findFileRecursive(ffmpegExtract, 'LICENSE.txt');
 
       if (!foundFfmpeg || !foundFfprobe) {
-        throw new Error('Could not locate ffmpeg.exe or ffprobe.exe in extracted archive.');
+        const missing = [!foundFfmpeg && 'ffmpeg.exe', !foundFfprobe && 'ffprobe.exe'].filter(Boolean).join(', ');
+        throw new Error(`Incomplete FFmpeg extraction: missing ${missing} in ${ffmpegExtract}`);
       }
       fs.copyFileSync(foundFfmpeg, TARGETS.ffmpeg.ffmpegExe);
       fs.copyFileSync(foundFfprobe, TARGETS.ffmpeg.ffprobeExe);
